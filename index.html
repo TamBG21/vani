@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¿Quieres seguir conmigo?</title>
+  <style>
+    :root {
+      --rosa: #ffb6c1; /* rosa pastel */
+      --blanco: #ffffff;
+      --sombra: rgba(0,0,0,0.15);
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--rosa);
+    }
+
+    .wrap {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: var(--blanco);
+      border-radius: 20px;
+      padding: 36px 28px;
+      box-shadow: 0 12px 30px var(--sombra);
+      text-align: center;
+      max-width: 620px;
+      width: 100%;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.1;
+      color: #b40054;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 26px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 6px 16px var(--sombra);
+    }
+
+    .btn-si {
+      background: #ff7aa2;
+      color: white;
+    }
+    .btn-si:hover { background: #ff5f8f; }
+    .btn-no {
+      background: #ffe3ec;
+      color: #9a003f;
+    }
+    .btn-no:hover { background: #ffd2e1; }
+
+    button:active { transform: translateY(1px) scale(0.99); }
+
+    /* Oculta el reproductor visual; el audio corre en segundo plano */
+    audio { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>¿Quieres seguir conmigo?</h1>
+      <div class="btns">
+        <button class="btn-si" id="btn-si" type="button">Sí</button>
+        <button class="btn-no" id="btn-no" type="button">No</button>
+      </div>
+      <p style="margin-top:14px;color:#b40054;opacity:.75;font-size:14px">
+        (Activa el sonido si tu navegador lo pide)
+      </p>
+    </div>
+  </div>
+
+  <!-- Música de fondo: coloca tu archivo en la misma carpeta y nómbralo "music.mp3" -->
+  <audio id="bgm" src="music.mp3" autoplay loop></audio>
+
+  <script>
+    // Algunos navegadores bloquean autoplay; esto asegura que al primer click se reproduzca.
+    const bgm = document.getElementById('bgm');
+    let triedPlay = false;
+    function tryPlay() {
+      if (triedPlay) return;
+      triedPlay = true;
+      bgm.play().catch(() => {
+        // Si falla, el usuario deberá interactuar con la página (click en botones).
+        triedPlay = false;
+      });
+    }
+    document.addEventListener('DOMContentLoaded', tryPlay);
+    document.addEventListener('click', tryPlay);
+
+    // Botón NO: muestra el mensaje solicitado
+    document.getElementById('btn-no').addEventListener('click', () => {
+      alert('adios me voy a irapuato');
+    });
+
+    // Botón SÍ: abre otra pestaña con texto grande y fondo rosa pastel
+    document.getElementById('btn-si').addEventListener('click', () => {
+      const win = window.open('', '_blank');
+      if (win) {
+        win.document.open();
+        win.document.write(`<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>💖</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #ffb6c1;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(48px, 8vw, 110px);
+      color: #ffffff;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      margin: 0 24px;
+      line-height: 1.05;
+    }
+  </style>
+</head>
+<body>
+  <h1>No hay destino que quiera si no estás tu en él a mi lado, el sonido de tu risa en mi mente no me permite pensar en nada mas que en ti. No te culpo por no saber que hacer con la situación y lo que te hace sentir, sinceramente yo tampoco puedo ayudarte a dejar de sobrepensar solo con decirte que no lo hagas, sin embargo, con lo que si puedo contribuir es con ganarme tu confianza y crearte recuerdos suficientes para que todo lo malo se vaya. Yo sé que no eres mía, pero no puedo permitirme dejarte ir, mis manos se desbordan de amor por ti y es tan real, tan genuino, tocaste zonas de mi ser que no pueden desprenderse de ti. Solo quiero comprenderte, amarte, valorarte y darte todo lo mucho que me haces sentir, permiteme demostrarte que no te equivocaste al elegirme. Eres lo que mas anhelo cada noche, ya no recuerdo como existir sin ti, por favor no me des la oportunidad de experimentar de nuevo el martirio de vivir sin tu amor.</h1>
+</body>
+</html>`);
+        win.document.close();
+      } else {
+        // Si el navegador bloquea popups, abrimos en la misma pestaña como respaldo
+        document.body.innerHTML = `
+          <div style="height:100vh;display:grid;place-items:center;background:#ffb6c1;margin:0;">
+            <h1 style="font-size:clamp(48px,8vw,110px);color:#fff;text-shadow:0 6px 18px rgba(0,0,0,0.2);margin:0 24px;text-align:center;">
+              No hay destino que quiera si no estás tu en él a mi lado, el sonido de tu risa en mi mente no me permite pensar en nada mas que en ti. No te culpo por no saber que hacer con la situación y lo que te hace sentir, sinceramente yo tampoco puedo ayudarte a dejar de sobrepensar solo con decirte que no lo hagas, sin embargo, con lo que si puedo contribuir es con ganarme tu confianza y crearte recuerdos suficientes para que todo lo malo se vaya. Yo sé que no eres mía, pero no puedo permitirme dejarte ir, mis manos se desbordan de amor por ti y es tan real, tan genuino, tocaste zonas de mi ser que no pueden desprenderse de ti. Solo quiero comprenderte, amarte, valorarte y darte todo lo mucho que me haces sentir, permiteme demostrarte que no te equivocaste al elegirme. Eres lo que mas anhelo cada noche, ya no recuerdo como existir sin ti, por favor no me des la oportunidad de experimentar de nuevo el martirio de vivir sin tu amor.
+            </h1>
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
